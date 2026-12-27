@@ -25,7 +25,7 @@ ATLAS = "iVBORw0KGgoAAAANSUhEUgAABpAAAASwCAMAAADLzvnsAAACQFBMVEVgJyBjKCJeHx9hWi0
 KARELER = {'kos': [(0, 0, 172, 106), (210, 0, 184, 130), (420, 0, 167, 119), (630, 0, 181, 120), (840, 0, 197, 116), (1050, 0, 192, 116), (1260, 0, 183, 128), (1470, 0, 200, 111)], 'pati': [(0, 200, 152, 129), (210, 200, 142, 129), (420, 200, 157, 131), (630, 200, 150, 124), (840, 200, 152, 129)], 'urk': [(0, 400, 163, 140), (210, 400, 165, 159), (420, 400, 162, 164), (630, 400, 168, 151), (840, 400, 154, 139), (1050, 400, 158, 102), (1260, 400, 154, 130)], 'otur': [(0, 600, 134, 138), (210, 600, 135, 137), (420, 600, 133, 138), (630, 600, 134, 138), (840, 600, 131, 139)], 'yika': [(0, 800, 146, 137), (210, 800, 139, 134), (420, 800, 140, 131), (630, 800, 143, 123), (840, 800, 137, 133), (1050, 800, 130, 130)], 'uyu': [(0, 1000, 155, 99), (210, 1000, 138, 87), (420, 1000, 152, 83), (630, 1000, 154, 80), (840, 1000, 158, 81)]}
 KEDILER = ["Sarman", "Tekir", "Kara Kedi", "Van Kedisi", "Siyam", "Üç Renkli"]
 VARSAYILAN = {"kedi": 0, "boyut": 1.0, "hiz": 7.0, "ok_gizle": True,
-              "kedi_goster": True, "isaret": True, "halka": True,
+              "kedi_goster": True, "fare_goster": True, "isaret": True, "halka": True,
               "fare": "#a8a8b0", "vurgu": "#e8202a"}
 AYAR = os.path.join(os.environ.get("APPDATA", "."), "Tikir", "ayar.json")
 KILAVUZ = """NASIL KULLANILIR?
@@ -269,7 +269,8 @@ class Tikir:
         simdi = time.monotonic()
         if self.a["kedi_goster"]:
             self.kedi_ciz(p, simdi)
-        self.fare_ciz(p, simdi)
+        if self.a["fare_goster"]:
+            self.fare_ciz(p, simdi)
         for x, y, t0, renk in self.halkalar:
             g = simdi - t0
             c = QColor(renk)
@@ -427,6 +428,7 @@ class Ayarlar(QDialog):
             v.addWidget(k)
         for ad, yazi in (("ok_gizle", "Windows okunu gizle"),
                          ("kedi_goster", "Kediyi göster"),
+                         ("fare_goster", "Fareyi göster"),
                          ("isaret", "Tıklama noktasını göster"),
                          ("halka", "Tıklama halkası")):
             c = QCheckBox(yazi)
@@ -480,8 +482,9 @@ class Uygulama(Tikir):
         self.katmanlar = [Katman(self, e) for e in self.qt.screens()]
 
     def imlec_uygula(self):
-        if self.a["ok_gizle"] != self.gizli:
-            self.gizli = self.a["ok_gizle"]
+        gizle = self.a["ok_gizle"] and self.a["fare_goster"]
+        if gizle != self.gizli:
+            self.gizli = gizle
             imleci_gizle() if self.gizli else imleci_geri_getir()
 
     def degistir(self, ad, deger):
