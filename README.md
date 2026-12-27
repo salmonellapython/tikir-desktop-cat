@@ -22,6 +22,7 @@ Download the latest standalone **`Tikir.exe`** from the **[Releases](../../relea
 ```powershell
 pip install -r requirements.txt
 python tikir.pyw
+```
 
 ---
 
@@ -38,3 +39,5 @@ python tikir.pyw
 ```powershell
 pip install -r requirements.txt
 python tikir.pyw
+```
+Tek dosya `.exe` üretmek için **`exe_yap.bat`** dosyasını çalıştırabilirsiniz (`dist\Tikir.exe`).
