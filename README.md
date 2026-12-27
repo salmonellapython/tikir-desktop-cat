@@ -22,3 +22,19 @@ Download the latest standalone **`Tikir.exe`** from the **[Releases](../../relea
 ```powershell
 pip install -r requirements.txt
 python tikir.pyw
+
+---
+
+## Türkçe
+
+### Özellikler
+- **6 Kedi Türü:** Sarman, Tekir, Kara Kedi, Van Kedisi (çift renkli göz), Siyam, Üç Renkli.
+- **Etkileşimli Hareketler:** İmleci kovalar, sol tıkta pati atar, sağ tıkta ürküp zıplar, hareketsiz kalınca oturur, yalanır ve uyur.
+- **3D Fare İmleci:** Hareket yönüne yumuşakça döner, tıklamalarda zıplar/irkilir. Burnunun ucu tam tıklama noktasıdır.
+- **Sistem Tepsisi ve Ayarlar:** Boyut, hız, renk ve görünüm ayarları (`%APPDATA%\Tikir\ayar.json`).
+- **Kısayollar:** `Ctrl+Alt+C` (kedi değiştir) • `Ctrl+Alt+K` (programı güvenle kapat).
+
+### Kaynak Koddan Çalıştırma ve `.exe` Derleme
+```powershell
+pip install -r requirements.txt
+python tikir.pyw
